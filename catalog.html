@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог эко-товаров Эко-маркет: фильтры по категориям и эко-маркировке, поиск и сортировка, 9 товаров.">
+  <title>Каталог товаров — Эко-маркет</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F5C4D'/%3E%3Cpath d='M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z' fill='none' stroke='%233DDBB5' stroke-width='2'/%3E%3Cpath d='M13 12V9.6a3 3 0 0 1 6 0V12' fill='none' stroke='%233DDBB5' stroke-width='2'/%3E%3Cpath d='M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z' fill='%233DDBB5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Эко-маркет — на главную">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z" stroke="#3DDBB5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M13 12V9.6a3 3 0 0 1 6 0V12" stroke="#3DDBB5" stroke-width="2" stroke-linecap="round"/>
+<path d="M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z" fill="#3DDBB5"/>
+</svg>
+          <span class="logo-name">Эко-маркет</span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть меню">
+        <nav class="main-nav" aria-label="Главное меню">
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html" class="active">Каталог</a></li>
+            <li><a href="delivery.html">Доставка</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn search-btn" href="catalog.html" aria-label="Поиск по каталогу"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a class="icon-btn" href="contacts.html" aria-label="Профиль покупателя"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17c.8-3 3.4-4.6 6.5-4.6s5.7 1.6 6.5 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a class="icon-btn" href="cart.html" aria-label="Корзина, 3 товара">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 8h15l-1.6 8.6a2.4 2.4 0 0 1-2.36 2H8.46a2.4 2.4 0 0 1-2.36-2L4.5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span class="cart-count">3</span>
+          </a>
+          <label class="burger" for="nav-toggle" aria-label="Меню"><span></span></label>
+        </div>
+      </div>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <div class="container"><ol><li><a href="index.html">Главная</a></li><li><span aria-current="page">Каталог товаров</span></li></ol></div>
+      </nav>
+      <section class="section" style="padding-top: 16px;" aria-label="Каталог товаров">
+        <div class="container catalog-layout">
+          <aside class="filters" aria-label="Фильтры товаров">
+            <input type="checkbox" id="filters-toggle" class="nav-toggle">
+            <label class="btn btn-outline mobile-filters-toggle" for="filters-toggle"
+                   style="align-items:center; justify-content:flex-start; gap:10px;"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="m7.5 11 2.4 2.4 4.6-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Фильтры</label>
+            <div class="filters-body">
+              <h2>Фильтры</h2>
+              <div class="filter-group" style="border-top: none; padding-top: 0;">
+                <h3>Категория</h3>
+                <ul class="filter-list">
+                  <li><label><input type="radio" name="category" value="Все категории" checked> Все категории</label></li>
+                  <li><label><input type="radio" name="category" value="Продукты питания"> Продукты питания</label></li>
+                  <li><label><input type="radio" name="category" value="Бытовая химия"> Бытовая химия</label></li>
+                  <li><label><input type="radio" name="category" value="Товары для дома"> Товары для дома</label></li>
+                  <li><label><input type="radio" name="category" value="Аксессуары"> Аксессуары</label></li>
+                </ul>
+              </div>
+              <div class="filter-group">
+                <h3>Эко-маркировка</h3>
+                <!-- Чипы-фильтры: отметьте маркировку, чтобы оставить в выдаче
+                     только товары с ней (можно несколько сразу).
+                     По умолчанию фильтр не активен — показаны все 9 товаров. -->
+                <div class="chips">
+                  <button type="button" class="chip" data-badge="eco">БИО</button>
+                  <button type="button" class="chip" data-badge="recycle">Переработка</button>
+                  <button type="button" class="chip" data-badge="vegan">Веган</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <h3>Цена, ₽</h3>
+                <div class="price-inputs">
+                  <input type="number" min="0" placeholder="от" aria-label="Цена от, рублей">
+                  <span class="dash">—</span>
+                  <input type="number" min="0" placeholder="до" aria-label="Цена до, рублей">
+                </div>
+              </div>
+              <div class="filter-group">
+                <h3>Сертификация</h3>
+                <ul class="filter-list">
+                  <li><label><input type="checkbox" name="cert" value="ЕС органик-сертификат"> ЕС органик-сертификат</label></li>
+                  <li><label><input type="checkbox" name="cert" value="ГОСТ Р"> ГОСТ Р</label></li>
+                  <li><label><input type="checkbox" name="cert" value="Vegan Society"> Vegan Society</label></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-outline" id="filters-reset">Сбросить</button>
+            </div>
+          </aside>
+
+          <div class="catalog-content">
+            <div class="catalog-toolbar">
+              <div class="search-field">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input type="search" id="catalog-search" placeholder="Поиск по названию..." aria-label="Поиск товара по названию">
+              </div>
+              <div class="sort-box">
+                <label for="sort">Сортировка:</label>
+                <select id="sort">
+                  <option>Сначала популярные</option>
+                  <option>Сначала дешевле</option>
+                  <option>Сначала дороже</option>
+                  <option>Сначала новинки</option>
+                </select>
+              </div>
+            </div>
+            <p class="found-line" id="found-line">Найдено 9 товаров · показано 9</p>
+            <div class="products-grid">
+              <article class="product-card" data-id="em-001" data-name="Овсяное молоко «Луговое»" data-category="Продукты питания" data-price="189" data-badges="eco" data-certs="ЕС органик-сертификат,ГОСТ Р" data-popular="1">
+            <div class="card-media">
+              <span class="badge badge-eco">БИО</span>
+              <a href="product.html?id=em-001" aria-label="Овсяное молоко «Луговое» — перейти к товару"><img src="img/ovsyanoe-moloko.png" alt="Овсяное молоко «Луговое» в картонной упаковке 1 л" width="800" height="800"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Продукты питания</span>
+              <a class="card-title" href="product.html?id=em-001">Овсяное молоко «Луговое»</a>
+              <div class="card-price-row">
+                <span class="card-price">189 ₽</span>
+                <span class="price-old">229 ₽</span>
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-001" data-name="Овсяное молоко «Луговое»" data-price="189" data-img="img/ovsyanoe-moloko.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-002" data-name="Эко-гель для посуды «Чистый»" data-category="Бытовая химия" data-price="245" data-badges="recycle" data-certs="ЕС органик-сертификат" data-popular="2" data-new="1">
+            <div class="card-media">
+              <span class="badge badge-recycle">Переработка</span>
+              <a href="product.html?id=em-002" aria-label="Эко-гель для посуды «Чистый» — перейти к товару"><img src="img/eco-gel-posuda.png" alt="Эко-гель для посуды «Чистый» с апельсиновым ароматом, 500 мл" width="800" height="800"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Бытовая химия</span>
+              <a class="card-title" href="product.html?id=em-002">Эко-гель для посуды «Чистый»</a>
+              <div class="card-price-row">
+                <span class="card-price">245 ₽</span>
+                
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-002" data-name="Эко-гель для посуды «Чистый»" data-price="245" data-img="img/eco-gel-posuda.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-003" data-name="Бамбуковые салфетки, 50 шт" data-category="Товары для дома" data-price="159" data-badges="recycle" data-certs="ГОСТ Р" data-popular="3">
+            <div class="card-media">
+              <span class="badge badge-recycle">Переработка</span>
+              <a href="product.html?id=em-003" aria-label="Бамбуковые салфетки, 50 шт — перейти к товару"><img src="img/bamboo-salfetki.png" alt="Стопка розовых бамбуковых салфеток, 50 штук" width="800" height="800"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Товары для дома</span>
+              <a class="card-title" href="product.html?id=em-003">Бамбуковые салфетки, 50 шт</a>
+              <div class="card-price-row">
+                <span class="card-price">159 ₽</span>
+                <span class="price-old">189 ₽</span>
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-003" data-name="Бамбуковые салфетки, 50 шт" data-price="159" data-img="img/bamboo-salfetki.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-004" data-name="Натуральное мыло «Лаванда»" data-category="Аксессуары" data-price="129" data-badges="vegan" data-certs="Vegan Society" data-popular="4">
+            <div class="card-media">
+              <span class="badge badge-vegan">Веган</span>
+              <a href="product.html?id=em-004" aria-label="Натуральное мыло «Лаванда» — перейти к товару"><img src="img/mylo-lavanda.png" alt="Кусок натурального мыла «Лаванда» на деревянной подставке" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Аксессуары</span>
+              <a class="card-title" href="product.html?id=em-004">Натуральное мыло «Лаванда»</a>
+              <div class="card-price-row">
+                <span class="card-price">129 ₽</span>
+                
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-004" data-name="Натуральное мыло «Лаванда»" data-price="129" data-img="img/mylo-lavanda.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-005" data-name="Гречневая крупа, 900 г" data-category="Продукты питания" data-price="199" data-badges="eco" data-certs="ГОСТ Р" data-popular="5">
+            <div class="card-media">
+              <span class="badge badge-eco">БИО</span>
+              <a href="product.html?id=em-005" aria-label="Гречневая крупа, 900 г — перейти к товару"><img src="img/grechnevaya-krupa.png" alt="Пачка гречневой крупы 900 г в крафт-упаковке" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Продукты питания</span>
+              <a class="card-title" href="product.html?id=em-005">Гречневая крупа, 900 г</a>
+              <div class="card-price-row">
+                <span class="card-price">199 ₽</span>
+                
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-005" data-name="Гречневая крупа, 900 г" data-price="199" data-img="img/grechnevaya-krupa.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-006" data-name="Многоразовые пакеты, 3 шт" data-category="Товары для дома" data-price="349" data-badges="recycle" data-certs="ГОСТ Р" data-popular="6">
+            <div class="card-media">
+              <span class="badge badge-recycle">Переработка</span>
+              <a href="product.html?id=em-006" aria-label="Многоразовые пакеты, 3 шт — перейти к товару"><img src="img/mnogorazovye-pakety.png" alt="Набор многоразовых хлопковых пакетов из сетки, 3 штуки" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Товары для дома</span>
+              <a class="card-title" href="product.html?id=em-006">Многоразовые пакеты, 3 шт</a>
+              <div class="card-price-row">
+                <span class="card-price">349 ₽</span>
+                <span class="price-old">369 ₽</span>
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-006" data-name="Многоразовые пакеты, 3 шт" data-price="349" data-img="img/mnogorazovye-pakety.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-007" data-name="Чай травяной «Лесной»" data-category="Продукты питания" data-price="279" data-badges="eco" data-certs="ЕС органик-сертификат" data-popular="7">
+            <div class="card-media">
+              <span class="badge badge-eco">БИО</span>
+              <a href="product.html?id=em-007" aria-label="Чай травяной «Лесной» — перейти к товару"><img src="img/chay-lesnoy.png" alt="Банка травяного чая «Лесной» с орегано, 200 г" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Продукты питания</span>
+              <a class="card-title" href="product.html?id=em-007">Чай травяной «Лесной»</a>
+              <div class="card-price-row">
+                <span class="card-price">279 ₽</span>
+                
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-007" data-name="Чай травяной «Лесной»" data-price="279" data-img="img/chay-lesnoy.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-008" data-name="Деревянная щётка для посуды" data-category="Товары для дома" data-price="119" data-badges="recycle" data-certs="ГОСТ Р" data-popular="8" data-new="1">
+            <div class="card-media">
+              <span class="badge badge-recycle">Переработка</span>
+              <a href="product.html?id=em-008" aria-label="Деревянная щётка для посуды — перейти к товару"><img src="img/derevyannaya-shchetka.png" alt="Деревянная щётка для посуды с натуральным ворсом" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Товары для дома</span>
+              <a class="card-title" href="product.html?id=em-008">Деревянная щётка для посуды</a>
+              <div class="card-price-row">
+                <span class="card-price">119 ₽</span>
+                
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-008" data-name="Деревянная щётка для посуды" data-price="119" data-img="img/derevyannaya-shchetka.png">В корзину</button>
+            </div>
+          </article>
+              <article class="product-card" data-id="em-009" data-name="Кокосовое масло, 500 мл" data-category="Продукты питания" data-price="459" data-badges="vegan" data-certs="ЕС органик-сертификат,Vegan Society" data-popular="9">
+            <div class="card-media">
+              <span class="badge badge-vegan">Веган</span>
+              <a href="product.html?id=em-009" aria-label="Кокосовое масло, 500 мл — перейти к товару"><img src="img/kokosovoe-maslo.png" alt="Банка кокосового масла нерафинированного, 500 мл" width="800" height="800" loading="lazy"></a>
+            </div>
+            <div class="card-body">
+              <span class="card-category">Продукты питания</span>
+              <a class="card-title" href="product.html?id=em-009">Кокосовое масло, 500 мл</a>
+              <div class="card-price-row">
+                <span class="card-price">459 ₽</span>
+                <span class="price-old">529 ₽</span>
+              </div>
+              <button class="btn btn-dark card-btn" type="button" data-add-to-cart data-id="em-009" data-name="Кокосовое масло, 500 мл" data-price="459" data-img="img/kokosovoe-maslo.png">В корзину</button>
+            </div>
+          </article>
+            </div>
+            <div class="empty-state" id="catalog-empty" hidden>
+              <h2>Ничего не найдено</h2>
+              <p>Попробуйте ослабить фильтры, расширить диапазон цен или изменить поисковый запрос.</p>
+              <button type="button" class="btn btn-outline" id="empty-reset">Сбросить фильтры</button>
+            </div>
+
+            <nav class="pagination" aria-label="Страницы каталога">
+              <a href="catalog.html" aria-label="Предыдущая страница">‹</a>
+              <span class="page-active" aria-current="page">1</span>
+              <a href="catalog.html">2</a>
+              <a href="catalog.html">3</a>
+              <a href="catalog.html" aria-label="Следующая страница">›</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-about">
+          <a class="logo" href="index.html" aria-label="Эко-маркет — на главную">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z" stroke="#3DDBB5" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M13 12V9.6a3 3 0 0 1 6 0V12" stroke="#3DDBB5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z" fill="#3DDBB5"/>
+            </svg>
+            <span class="logo-name">Эко-маркет</span>
+          </a>
+          <p>Онлайн-магазин эко-товаров с прозрачным составом и понятной стоимостью заказа.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Каталог</h3>
+          <ul>
+            <li><a href="catalog.html">Продукты питания</a></li>
+            <li><a href="catalog.html">Бытовая химия</a></li>
+            <li><a href="catalog.html">Товары для дома</a></li>
+            <li><a href="catalog.html">Аксессуары</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Контакты</h3>
+          <p><a href="tel:+78912453012">+7 891 245-30-12</a></p>
+          <p><a href="mailto:hello@eco-market.ru">hello@eco-market.ru</a></p>
+          <p><a href="delivery.html">Доставка и оплата</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Эко-маркет</p>
+      </div>
+    </footer>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

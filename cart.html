@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Корзина Эко-маркет: позиции заказа, пересчёт суммы, форма оформления заказа и способы оплаты.">
+  <title>Корзина — Эко-маркет</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F5C4D'/%3E%3Cpath d='M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z' fill='none' stroke='%233DDBB5' stroke-width='2'/%3E%3Cpath d='M13 12V9.6a3 3 0 0 1 6 0V12' fill='none' stroke='%233DDBB5' stroke-width='2'/%3E%3Cpath d='M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z' fill='%233DDBB5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Эко-маркет — на главную">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z" stroke="#3DDBB5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M13 12V9.6a3 3 0 0 1 6 0V12" stroke="#3DDBB5" stroke-width="2" stroke-linecap="round"/>
+<path d="M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z" fill="#3DDBB5"/>
+</svg>
+          <span class="logo-name">Эко-маркет</span>
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть меню">
+        <nav class="main-nav" aria-label="Главное меню">
+          <ul>
+            <li><a href="index.html" class="active">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="delivery.html">Доставка</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn search-btn" href="catalog.html" aria-label="Поиск по каталогу"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a class="icon-btn" href="contacts.html" aria-label="Профиль покупателя"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17c.8-3 3.4-4.6 6.5-4.6s5.7 1.6 6.5 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a class="icon-btn" href="cart.html" aria-label="Корзина, 3 товара">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 8h15l-1.6 8.6a2.4 2.4 0 0 1-2.36 2H8.46a2.4 2.4 0 0 1-2.36-2L4.5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span class="cart-count">3</span>
+          </a>
+          <label class="burger" for="nav-toggle" aria-label="Меню"><span></span></label>
+        </div>
+      </div>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <div class="container"><ol><li><a href="index.html">Главная</a></li><li><span aria-current="page">Корзина</span></li></ol></div>
+      </nav>
+      <section class="section" style="padding-top: 16px;" aria-labelledby="page-h1">
+        <div class="container">
+          <h1 class="page-title" id="page-h1">Корзина</h1>
+          <div class="cart-steps" aria-label="Этапы оформления заказа">
+            <span class="cart-step active"><span class="num">1</span> Корзина</span>
+            <span class="cart-step-sep" aria-hidden="true"></span>
+            <span class="cart-step"><span class="num">2</span> Способы оплаты</span>
+            <span class="cart-step-sep" aria-hidden="true"></span>
+            <span class="cart-step"><span class="num">3</span> Подтверждение</span>
+          </div>
+
+          <div class="cart-card">
+            <div class="cart-row" data-id="em-001" data-price="189">
+                <img src="img/ovsyanoe-moloko.png" alt="Овсяное молоко «Луговое» в картонной упаковке 1 л" width="800" height="800" loading="lazy">
+                <div>
+                  <p class="cart-item-name"><a href="product.html">Овсяное молоко «Луговое»</a></p>
+                  <p class="cart-item-price">189 ₽ / шт</p>
+                </div>
+                <div class="qty-stepper" aria-label="Количество товара">
+                  <button type="button" aria-label="Уменьшить количество">−</button>
+                  <output>1</output>
+                  <button type="button" aria-label="Увеличить количество">+</button>
+                </div>
+                <span class="cart-row-total">189 ₽</span>
+                <button class="remove-link" type="button">Удалить</button>
+              </div>
+              <div class="cart-row" data-id="em-002" data-price="245">
+                <img src="img/eco-gel-posuda.png" alt="Эко-гель для посуды «Чистый» с апельсиновым ароматом, 500 мл" width="800" height="800" loading="lazy">
+                <div>
+                  <p class="cart-item-name"><a href="product.html">Эко-гель для посуды «Чистый»</a></p>
+                  <p class="cart-item-price">245 ₽ / шт</p>
+                </div>
+                <div class="qty-stepper" aria-label="Количество товара">
+                  <button type="button" aria-label="Уменьшить количество">−</button>
+                  <output>2</output>
+                  <button type="button" aria-label="Увеличить количество">+</button>
+                </div>
+                <span class="cart-row-total">490 ₽</span>
+                <button class="remove-link" type="button">Удалить</button>
+              </div>
+              <div class="cart-row" data-id="em-005" data-price="199">
+                <img src="img/grechnevaya-krupa.png" alt="Пачка гречневой крупы 900 г в крафт-упаковке" width="800" height="800" loading="lazy">
+                <div>
+                  <p class="cart-item-name"><a href="product.html">Гречневая крупа, 900 г</a></p>
+                  <p class="cart-item-price">199 ₽ / шт</p>
+                </div>
+                <div class="qty-stepper" aria-label="Количество товара">
+                  <button type="button" aria-label="Уменьшить количество">−</button>
+                  <output>1</output>
+                  <button type="button" aria-label="Увеличить количество">+</button>
+                </div>
+                <span class="cart-row-total">199 ₽</span>
+                <button class="remove-link" type="button">Удалить</button>
+              </div>
+              
+            <div class="cart-clear"><button type="button">Очистить корзину</button></div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="cart-summary-left">
+              <span>Товары (<span id="cart-count-goods">4</span>): <strong id="cart-goods-sum">878 ₽</strong> · Доставка: <strong id="cart-delivery">199 ₽</strong></span>
+              <span id="cart-left">До бесплатной доставки осталось 622 ₽</span>
+              <span class="delivery-progress" role="img" aria-label="До бесплатной доставки: 878 из 1 500 рублей"><span id="cart-progress" style="width: 58.5%"></span></span>
+            </div>
+            <span class="cart-summary-total" id="cart-total">К оплате: 1077 ₽</span>
+          </div>
+
+          <form id="order-form" action="#" method="post">
+            <div class="order-form-grid">
+              <div class="form-group">
+                <h2>Получатель</h2>
+                <div class="form-field">
+                  <label for="of-name">Имя получателя</label>
+                  <input type="text" id="of-name" name="name" placeholder="Иван Петров" required>
+                </div>
+                <div class="form-field">
+                  <label for="of-phone">Телефон</label>
+                  <input type="tel" id="of-phone" name="phone" placeholder="+7 900 000-00-00" required>
+                </div>
+                <div class="form-field">
+                  <label for="of-email">E-mail</label>
+                  <input type="email" id="of-email" name="email" placeholder="you@example.ru" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <h2>Доставка</h2>
+                <div class="radio-row">
+                  <label><input type="radio" name="delivery" value="courier" checked> Курьером к удобному времени</label>
+                  <label><input type="radio" name="delivery" value="pickup"> Самовывоз из пункта выдачи</label>
+                </div>
+                <div class="form-field">
+                  <label for="of-address">Адрес: улица, дом, квартира</label>
+                  <input type="text" id="of-address" name="address" placeholder="ул. Красная, 1, кв. 2">
+                </div>
+                <div class="form-field">
+                  <label for="of-date">Дата и удобное время</label>
+                  <input type="text" id="of-date" name="date" placeholder="Сегодня, 15:00–17:00">
+                </div>
+              </div>
+              <div class="form-group">
+                <h2>Оплата</h2>
+                <div class="radio-row">
+                  <label><input type="radio" name="payment" value="online" checked> Онлайн-оплата картой</label>
+                  <label><input type="radio" name="payment" value="on-receive"> При получении заказа</label>
+                </div>
+                <div class="form-field">
+                  <label for="of-comment">Комментарий к заказу</label>
+                  <textarea id="of-comment" name="comment" placeholder="Код домофона, пожелания по упаковке"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="order-submit">
+              <button class="btn btn-dark" type="submit">Оформить заказ · 1077 ₽</button>
+            </div>
+          </form>
+
+          <div class="mobile-total-bar">
+            <div>
+              <span class="sum-label">Итого до отправки формы</span><br>
+              <span class="sum-value">1077 ₽</span>
+            </div>
+            <button class="btn btn-primary" type="submit" form="order-form">Оформить</button>
+          </div>
+
+          <div class="order-success" id="order-success" hidden>
+            <span class="order-success-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 22 22" fill="none"><path d="m5 11.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h2>Заказ №<span id="order-number">EM-0000</span> оформлен!</h2>
+            <p class="order-success-note">Подтверждение и состав заказа отправлены на вашу почту. Курьер свяжется с вами перед доставкой.</p>
+            <ul class="order-success-list" id="order-success-list"></ul>
+            <a class="btn btn-primary" href="catalog.html">Продолжить покупки</a>
+          </div>
+
+          <div class="empty-state" id="cart-empty" hidden>
+            <span class="empty-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4.5 8h15l-1.6 8.6a2.4 2.4 0 0 1-2.36 2H8.46a2.4 2.4 0 0 1-2.36-2L4.5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <h2>Корзина пуста</h2>
+            <p>Добавьте товары из каталога — и они появятся здесь.</p>
+            <a class="btn btn-primary" href="catalog.html">Перейти в каталог</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-about">
+          <a class="logo" href="index.html" aria-label="Эко-маркет — на главную">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M7 12h18l-2 10a3 3 0 0 1-2.9 2.4H11.9A3 3 0 0 1 9 22L7 12Z" stroke="#3DDBB5" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M13 12V9.6a3 3 0 0 1 6 0V12" stroke="#3DDBB5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 4.2c2.2.8 3.4 2.5 3.2 4.7l-1.2.5c-1.8-.6-2.9-1.8-3.1-3.8-.1-.6.5-1.6 1.1-1.4Z" fill="#3DDBB5"/>
+            </svg>
+            <span class="logo-name">Эко-маркет</span>
+          </a>
+          <p>Онлайн-магазин эко-товаров с прозрачным составом и понятной стоимостью заказа.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Каталог</h3>
+          <ul>
+            <li><a href="catalog.html">Продукты питания</a></li>
+            <li><a href="catalog.html">Бытовая химия</a></li>
+            <li><a href="catalog.html">Товары для дома</a></li>
+            <li><a href="catalog.html">Аксессуары</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Контакты</h3>
+          <p><a href="tel:+78912453012">+7 891 245-30-12</a></p>
+          <p><a href="mailto:hello@eco-market.ru">hello@eco-market.ru</a></p>
+          <p><a href="delivery.html">Доставка и оплата</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Эко-маркет</p>
+      </div>
+    </footer>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
