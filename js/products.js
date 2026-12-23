@@ -538,6 +538,8 @@
     if (certText) certText.textContent = certTextOf(product);
     var reviewsCount = document.getElementById('reviews-count');
     if (reviewsCount) reviewsCount.textContent = product.reviews;
+    var navCount = document.getElementById('reviews-nav-count');
+    if (navCount) navCount.textContent = product.reviews;
     var reviewsBody = document.getElementById('reviews-body');
     if (reviewsBody) {
       reviewsBody.textContent = '';
