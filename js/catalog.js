@@ -1,5 +1,4 @@
-/* ============================================================
-   Эко-маркет — каталог: фильтрация, сортировка и поиск
+/* Эко-маркет — каталог: фильтрация, сортировка и поиск
    Работает с data-атрибутами карточек:
      data-name, data-category, data-price, data-badges,
      data-certs, data-popular, data-new
@@ -9,8 +8,7 @@
        если не отмечен ни один чип — ограничения нет);
      - диапазон цены (пустое поле = без ограничения);
      - сертификация (хотя бы один выбранный документ);
-     - поиск по названию без учёта регистра.
-   ============================================================ */
+     - поиск по названию без учёта регистра. */
 (function () {
   'use strict';
 
@@ -58,7 +56,7 @@
     state.badges[chip.getAttribute('data-badge')] = chip.classList.contains('on');
   });
 
-  /* ---------- Чтение контролов в состояние ---------- */
+  /* Чтение контролов в состояние */
   function readFilters() {
     var checkedCategory = document.querySelector('input[name="category"]:checked');
     state.category = checkedCategory ? checkedCategory.value : 'Все категории';
@@ -82,7 +80,7 @@
     return isFinite(value) ? value : null;
   }
 
-  /* ---------- Отбор и сортировка ---------- */
+  /* Отбор и сортировка */
   function priceOf(card) {
     return parseFloat(card.getAttribute('data-price')) || 0;
   }
@@ -145,7 +143,7 @@
     return list;
   }
 
-  /* ---------- Показ результата ---------- */
+  /* Показ результата */
   function apply() {
     readFilters();
 
@@ -166,7 +164,7 @@
     grid.hidden = n === 0;
   }
 
-  /* ---------- Сброс к заводским настройкам ---------- */
+  /* Сброс к заводским настройкам */
   function resetFilters() {
     categoryInputs.forEach(function (input) {
       input.checked = input.value === defaults.category;
@@ -185,7 +183,7 @@
     apply();
   }
 
-  /* ---------- События ---------- */
+  /* События */
   categoryInputs.forEach(function (input) {
     input.addEventListener('change', apply);
   });
@@ -222,16 +220,13 @@
   if (resetButton) resetButton.addEventListener('click', resetFilters);
   if (emptyReset) emptyReset.addEventListener('click', resetFilters);
 
-  /* ---------- Поисковая фраза из адресной строки (?search=...) ---------- */
+  /* Поисковая фраза из адресной строки (?search=...) */
   try {
     var urlQuery = new URLSearchParams(window.location.search);
     var initial = (urlQuery.get('search') || urlQuery.get('q') || '').trim();
     if (initial && searchInput) searchInput.value = initial;
   } catch (e) { /* старые браузеры — просто без подстановки */ }
 
-  /* ---------- Старт ---------- */
-  // Весь каталог (9 товаров) показывается на одной странице,
-  // поэтому декоративная пагинация макета скрывается
   if (pagination) pagination.hidden = true;
 
   if (searchInput) state.query = searchInput.value;

@@ -1,16 +1,7 @@
-/* ============================================================
-   Эко-маркет — общий скрипт всех страниц
-   - Корзина: хранилище в localStorage + счётчик в шапке
-   - Кнопки «В корзину» на карточках товаров
-   - Степпер количества и подпись с ценой на карточке товара
-   - Избранное, галерея и вкладки в карточке товара
-   - Баннер-слайдер с автопрокруткой (перенос из однофайловой версии)
-   - Форма обратной связи на странице «Контакты»
-   ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- Безопасный доступ к localStorage ---------- */
+  /* Безопасный доступ к localStorage */
   function storageGet(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
@@ -18,7 +9,7 @@
     try { localStorage.setItem(key, value); } catch (e) { /* приватный режим — игнорируем */ }
   }
 
-  /* ---------- Форматирование ---------- */
+  /* Форматирование */
   function rub(n) {
     return Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
   }
@@ -32,7 +23,7 @@
     return many;
   }
 
-  /* ---------- Корзина: хранилище ---------- */
+  /* Корзина: хранилище */
   var CartStore = {
     KEY: 'ecomart-cart-v1',
 
@@ -84,7 +75,7 @@
     }
   };
 
-  /* ---------- Счётчик корзины в шапке ---------- */
+  /* Счётчик корзины в шапке */
   function updateCartBadge(animate) {
     var badge = document.querySelector('.cart-count');
     var count = CartStore.count();
@@ -94,7 +85,7 @@
       badge.hidden = count === 0;
       if (animate && count > 0) {
         badge.classList.remove('bump');
-        void badge.offsetWidth;            // перезапуск анимации
+        void badge.offsetWidth;            
         badge.classList.add('bump');
       }
     }
@@ -107,7 +98,7 @@
     }
   }
 
-  /* ---------- Кнопки «В корзину» ---------- */
+  /* Кнопки «В корзину» */
   function syncBuyButtonLabel(buyRow) {
     var btn = buyRow.querySelector('[data-add-to-cart]');
     var out = buyRow.querySelector('output');
@@ -157,7 +148,7 @@
     }, 1200);
   });
 
-  /* ---------- Степпер количества на карточке товара ---------- */
+  /* Степпер количества на карточке товара */
   // Степперы внутри строк корзины ведёт js/cart.js
   document.querySelectorAll('.buy-row .qty-stepper').forEach(function (stepper) {
     stepper.addEventListener('click', function (e) {
@@ -178,7 +169,7 @@
     });
   });
 
-  /* ---------- Избранное на карточке товара ---------- */
+  /* Избранное на карточке товара */
   var favBtn = document.querySelector('.fav-btn');
   if (favBtn) {
     var FAV_KEY = 'ecomart-fav-' + (favBtn.getAttribute('data-id') || 'product');
@@ -199,8 +190,8 @@
     applyFav();
   }
 
-  /* ---------- Галерея товара: миниатюры меняют главное фото ---------- */
-  /* ---------- Галерея товара: миниатюры-кнопки меняют главное фото ---------- */
+  /* Галерея товара: миниатюры меняют главное фото */
+  /* Галерея товара: миниатюры-кнопки меняют главное фото */
   var thumbButtons = document.querySelectorAll('.gallery-thumbs button');
   var galleryMain = document.querySelector('.gallery-main img');
   thumbButtons.forEach(function (btn) {
@@ -216,7 +207,7 @@
     });
   });
 
-  /* ---------- Вкладки описания товара: активная ссылка ---------- */
+  /* Вкладки описания товара: активная ссылка */
   var tabLinks = document.querySelectorAll('.tabs-nav a');
   tabLinks.forEach(function (link) {
     link.addEventListener('click', function () {
@@ -224,12 +215,7 @@
     });
   });
 
-  /* ---------- Баннер-слайдер (перенос из однофайловой версии) ----------
-     Элемент: рекламный слайдер на главной странице (3 слайда-акции).
-     Действие пользователя: клик (или Enter с клавиатуры) по точке-
-     переключателю внизу баннера. Скрипт сдвигает ленту слайдов,
-     подсвечивает активную точку и управляет автопрокруткой. */
-  var sliderTrack = document.querySelector('.banner-track');
+    var sliderTrack = document.querySelector('.banner-track');
   var sliderBox = document.querySelector('.banner-slider');
   var sliderDots = document.querySelectorAll('.banner-dots .dot');
   var sliderTimer = null;      // id таймера автопрокрутки
@@ -302,7 +288,7 @@
     startAutoplay();
   }
 
-  /* ---------- Форма обратной связи (страница «Контакты») ---------- */
+  /* Форма обратной связи, страница "Контакты" */
   var contactForm = document.querySelector('.contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
@@ -326,10 +312,8 @@
     });
   }
 
-  /* ---------- Старт ---------- */
   updateCartBadge(false);
 
-  /* ---------- Наружу для страниц каталога и корзины ---------- */
   window.Ecomart = {
     CartStore: CartStore,
     rub: rub,

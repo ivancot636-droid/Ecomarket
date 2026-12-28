@@ -1,12 +1,10 @@
-/* ============================================================
-   Эко-маркет — корзина: полный цикл учебного магазина
+/* Эко-маркет — корзина: полный цикл учебного магазина
    - состав корзины хранится в localStorage (ecomart-cart-v1);
    - пересчёт строк и итогов при изменении количества;
    - удаление позиции и очистка корзины без перезагрузки;
    - оформление заказа: проверка полей, экран подтверждения
      с номером заказа, очистка корзины после отправки.
-   Логика доставки — как в макете: 199 ₽, бесплатно от 1 500 ₽.
-   ============================================================ */
+   Логика доставки — как в макете: 199 ₽, бесплатно от 1 500 ₽. */
 (function () {
   'use strict';
 
@@ -19,7 +17,7 @@
   var FREE_FROM = 1500;       // бесплатная доставка от этой суммы, ₽
   var DELIVERY_PRICE = 199;   // otherwise стоимость доставки, ₽
 
-  /* ---------- Демонстрационный набор при первом открытии ----------
+  /* Демонстрационный набор при первом открытии
      Совпадает с исходным макетом корзины: 3 позиции, 4 шт, 878 ₽. */
   var SEED = [
     { id: 'em-001', name: 'Овсяное молоко «Луговое»',
@@ -37,7 +35,7 @@
     E.CartStore.write(SEED);
   }
 
-  /* ---------- Элементы страницы ---------- */
+  /* Элементы страницы */
   var summary = {
     root: document.querySelector('.cart-summary'),
     count: document.getElementById('cart-count-goods'),
@@ -61,7 +59,7 @@
 
   var mode = 'cart';   // cart | empty | success
 
-  /* ---------- Расчёты ---------- */
+  /* Расчёты */
   function totals() {
     var items = E.CartStore.read();
     var count = 0;
@@ -76,7 +74,7 @@
     return { count: count, goods: goods, delivery: delivery, left: left, total: goods + delivery };
   }
 
-  /* ---------- Строки корзины ---------- */
+  /* Строки корзины */
   function renderRows() {
     var items = E.CartStore.read();
 
@@ -144,7 +142,7 @@
     });
   }
 
-  /* ---------- Итоги ---------- */
+  /* Итоги */
   function updateSummary() {
     var t = totals();
 
@@ -172,7 +170,7 @@
     if (summary.mobileSum) summary.mobileSum.textContent = E.rub(t.total);
   }
 
-  /* ---------- Режимы: корзина / пусто / заказ оформлен ---------- */
+  /* Режимы: корзина / пусто / заказ оформлен */
   function setStep(index) {
     steps.forEach(function (step, i) {
       step.classList.toggle('active', i === index);
@@ -199,7 +197,7 @@
     else if (mode === 'cart') setStep(0);      // «Корзина»
   }
 
-  /* ---------- Полный перерендер ---------- */
+  /* Полный перерендер */
   function render() {
     var items = E.CartStore.read();
     renderRows();
@@ -208,7 +206,7 @@
     E.updateCartBadge(false);
   }
 
-  /* ---------- Действия со строками (делегирование) ---------- */
+  /* Действия со строками (делегирование) */
   cardBox.addEventListener('click', function (e) {
     var button = e.target.closest ? e.target.closest('button') : null;
     if (!button) return;
@@ -248,7 +246,7 @@
     });
   }
 
-  /* ---------- Оформление заказа ---------- */
+  /* Оформление заказа */
   // Адрес обязателен только для доставки курьером
   var addressInput = form ? form.querySelector('#of-address') : null;
 
@@ -322,6 +320,5 @@
     });
   }
 
-  /* ---------- Старт ---------- */
   render();
 })();
