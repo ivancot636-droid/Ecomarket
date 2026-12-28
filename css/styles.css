@@ -1,9 +1,3 @@
-/* ============================================================
-   Эко-маркет — дизайн-система проекта
-   Палитра #1F5C4D + #3DDBB5, Montserrat + Inter,
-   GIF в hero, баннер-слайдер, фоновые изображения bg-1..bg-4
-   ============================================================ */
-
 /* ---------- Шрифты ---------- */
 @font-face { font-family: 'Montserrat'; font-weight: 500; font-style: normal; font-display: swap;
   src: url('../fonts/Montserrat-500-latin.woff2') format('woff2');
@@ -562,9 +556,7 @@ a.card-title:hover { color: var(--green); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.14); }
 .footer-bottom p { max-width: var(--container); margin: 0 auto; padding: 16px 24px; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
 
-/* ============================================================
-   GIF в hero и баннер-слайдер
-   ============================================================ */
+/* GIF в hero и баннер-слайдер */
 .hero-with-media {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -657,7 +649,7 @@ a.card-title:hover { color: var(--green); }
 .banner-content p { font-size: 15px; color: rgba(255, 255, 255, 0.82); margin-bottom: 18px; }
 .banner-content .btn { pointer-events: none; }
 
-/* Слайд 1 — светлый фон bg-1, тёмно-зелёный текст */
+/* Слайд 1 - светлый фон bg-1, тёмно-зелёный текст */
 .banner-slide.slide-1 {
   color: var(--green);
   background-color: #EAF8F3;
@@ -676,7 +668,7 @@ a.card-title:hover { color: var(--green); }
 .banner-slide.slide-1 .banner-content h2 { color: var(--green); }
 .banner-slide.slide-1 .banner-content p { color: #2E4A41; }
 
-/* Слайд 2 — тёмный фон bg-2 */
+/* Слайд 2 - тёмный фон bg-2 */
 .banner-slide.slide-2 {
   color: #fff;
   background-color: var(--green-deep);
@@ -689,7 +681,7 @@ a.card-title:hover { color: var(--green); }
   background-repeat: no-repeat;
 }
 
-/* Слайд 3 — тёмный фон bg-3 */
+/* Слайд 3 - тёмный фон bg-3 */
 .banner-slide.slide-3 {
   color: #fff;
   background-color: var(--green);
@@ -748,7 +740,7 @@ a.card-title:hover { color: var(--green); }
 .banner-slide .banner-kicker,
 .banner-slide:hover .banner-kicker { color: var(--mint); }
 
-/* Светлый слайд 1 — фиксируем тёмный цвет и при наведении */
+/* Светлый слайд 1 - фиксируем тёмный цвет и при наведении */
 .banner-slide.slide-1,
 .banner-slide.slide-1:hover,
 .banner-slide.slide-1:focus,
@@ -762,9 +754,7 @@ a.card-title:hover { color: var(--green); }
 .banner-slide.slide-1 .banner-kicker,
 .banner-slide.slide-1:hover .banner-kicker { color: var(--green); }
 
-/* ============================================================
-   Адаптивность
-   ============================================================ */
+/* Адаптивность */
 @media (max-width: 1024px) {
   .advantages-grid { grid-template-columns: repeat(2, 1fr); }
   .products-grid { grid-template-columns: repeat(2, 1fr); }
@@ -862,9 +852,7 @@ a.card-title:hover { color: var(--green); }
   .banner-track { animation: none; }
   .banner-dots .dot { animation: none; }
 }
-/* ============================================================
-   Интерактивные состояния многостраничной версии (исправления)
-   ============================================================ */
+/* Интерактивные состояния многостраничной версии (исправления) */
 
 /* Атрибут hidden обязан скрывать элемент, даже если у класса есть
    display: flex/grid. Без этого правила не работают фильтры каталога
@@ -872,7 +860,7 @@ a.card-title:hover { color: var(--green); }
    экран подтверждения заказа */
 [hidden] { display: none !important; }
 
-/* Точки слайдера — настоящие кнопки; состоянием управляет js/main.js,
+/* Точки слайдера - настоящие кнопки; состоянием управляет js/main.js,
    поэтому декоративная CSS-анимация dotPulse отключается */
 .banner-dots .dot {
   animation: none;
@@ -883,11 +871,11 @@ a.card-title:hover { color: var(--green); }
 .banner-dots .dot.is-active { background: #fff; transform: scale(1.3); }
 .banner-dots .dot:focus-visible { outline: 2px solid #3DDBB5; outline-offset: 3px; }
 
-/* Чипы-фильтры каталога — кнопки: сброс браузерного оформления */
+/* Чипы-фильтры каталога - кнопки: сброс браузерного оформления */
 .chips .chip { font-family: inherit; line-height: 1.2; appearance: none; }
 .chips .chip:hover { border-color: var(--green); color: var(--green); }
 
-/* Миниатюры галереи товара — кнопки под фотографией: явный курсор,
+/* Миниатюры галереи товара - кнопки под фотографией: явный курсор,
    подсветка при наведении и фокусе с клавиатуры */
 .gallery-thumbs button {
   background: none; border: none; padding: 0; margin: 0;
@@ -898,7 +886,7 @@ a.card-title:hover { color: var(--green); }
 .gallery-thumbs button:hover img { border-color: var(--green); }
 .gallery-thumbs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
-/* «Удалить» и «Очистить корзину» — настоящие кнопки (раньше были ссылками) */
+/* «Удалить» и «Очистить корзину» - настоящие кнопки (раньше были ссылками) */
 .remove-link { background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; }
 .cart-clear button {
   font-size: 14px; color: var(--text-muted); background: none;
